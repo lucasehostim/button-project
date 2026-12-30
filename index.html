@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The button</title>
+    <audio id="click" src="sons/Click-Sound-Effect-0.3.mp3"></audio>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+
+            text-align: center;
+            margin: auto;
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', Arial, Helvetica, sans-serif;
+            font-size: 4em;
+            padding: 5px;
+            background-color: rgba(165, 112, 42, 0.733);
+            color: white;
+            text-shadow: 2px 2px black;
+        }
+
+        div#botao {
+            width: 300px;
+            margin: auto;
+            margin-top: 27.5vh;
+
+        }
+
+        div#botao > img#apertado {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <h1>O botão, o site</h1>
+        <div id="botao" onclick="botaoclick()">
+        <img src="imagens/button-300w.png" alt="button" id="normal">
+        <img src="imagens/button-pressed-300w.png" alt="button" id="apertado">
+        </div>
+    </main>
+    <script>
+
+
+        function buttoncheck() {
+            if (apertado.style.display == 'inline-block') {
+                apertado.style.display = 'none'
+                normal.style.display = 'inline-block'
+            }
+        }
+
+        function botaoclick() {
+            document.getElementById('click').play()
+            normal.style.display = 'none'
+            apertado.style.display = 'inline-block'
+            setTimeout(buttoncheck, 100)
+        }
+    </script>
+</body>
+</html>
