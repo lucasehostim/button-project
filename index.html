@@ -29,10 +29,15 @@
             text-shadow: 2px 2px black;
         }
 
+        p#clickdisplay {
+            font-size: 1.5em;
+            margin-top: 23vh;
+        }
+
         div#botao {
             width: 300px;
             margin: auto;
-            margin-top: 27.5vh;
+            margin-top: 5vh;
 
         }
 
@@ -40,18 +45,31 @@
             display: none;
         }
 
+        div.bloco {
+            width: 100px;
+            height: 100px;
+            margin: auto;
+            background-color: aquamarine;
+            display: none
+        }
+
     </style>
 </head>
 <body>
     <main>
         <h1>O botão, o site</h1>
+        <p id="clickdisplay">Clicks: <span id="mostraclick">0</span></p>
         <div id="botao" onclick="botaoclick()">
         <img src="imagens/button-300w.png" alt="button" id="normal">
         <img src="imagens/button-pressed-300w.png" alt="button" id="apertado">
         </div>
+        <div class="bloco">
+
+        </div>
     </main>
     <script>
 
+        let clicks = 0
 
         function buttoncheck() {
             if (apertado.style.display == 'inline-block') {
@@ -64,8 +82,11 @@
             document.getElementById('click').play()
             normal.style.display = 'none'
             apertado.style.display = 'inline-block'
+            clicks += 1
+            document.getElementById('mostraclick').textContent = clicks
             setTimeout(buttoncheck, 100)
         }
+
     </script>
 </body>
 </html>
