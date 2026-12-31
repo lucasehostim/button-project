@@ -17,35 +17,94 @@
 
             text-align: center;
             margin: auto;
-            font-family: Arial, Helvetica, sans-serif
+            font-family: Arial, Helvetica, sans-serif;
+
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        header {
+            background-color: rgba(165, 112, 42, 0.733);
+            box-shadow: 1px 1px 7px rgba(0, 0, 0, 0.473);
+            display: none;
         }
 
         h1 {
             font-family: 'Bebas Neue', Arial, Helvetica, sans-serif;
             font-size: 4em;
-            padding: 5px;
-            background-color: rgba(165, 112, 42, 0.733);
+            padding-top: 5px;
+            text-align: center;
+
             color: white;
             text-shadow: 2px 2px black;
+
+            display: inline-block;
+        }
+
+        header > menu {
+            padding: 8px;
+        }
+
+        header > menu > #cheatbox {
+            text-align: right;
+            outline: none;
+            background-color: rgb(158, 89, 62);
+            border: 2px solid rgb(92, 40, 3);
+            font-size: 18px;
+            padding: 8px;
+            margin-left: 14px;
+            border-radius: 8px;
+            box-shadow: 1px 1px 7px rgba(0, 0, 0, 0.473);
+            
+            display: none;
         }
 
         p#clickdisplay {
             font-size: 1.5em;
-            margin-top: 23vh;
+            display: inline-block;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+
+            position: absolute;
+            top: 30%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
         }
 
         div#botao {
+            /*
             width: 300px;
             margin: auto;
             margin-top: 5vh;
+            */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
 
         }
 
         div#botao > img#apertado {
             display: none;
+        }   
+
+        div#estante {
+            width: 250px;
+            height: 250px;
+            background-color: red;
+
+            position: absolute;
+            top: 30%;
+            left: 80%;
+
+            transform: translate(-50%, -50%);
         }
 
-        div.bloco {
+        div#bloco {
             width: 100px;
             height: 100px;
             margin: auto;
@@ -57,19 +116,46 @@
 </head>
 <body>
     <main>
-        <h1>O botão, o site</h1>
+        <header id="head">
+            <h1 id="title">O botão, o site</h1>
+            <menu>
+                <button id="cheatbox" onclick="inputcheat()">Cheatcode</button>
+            </menu>
+        </header>
         <p id="clickdisplay">Clicks: <span id="mostraclick">0</span></p>
         <div id="botao" onclick="botaoclick()">
         <img src="imagens/button-300w.png" alt="button" id="normal">
         <img src="imagens/button-pressed-300w.png" alt="button" id="apertado">
         </div>
-        <div class="bloco">
+        <div id="estante">
+
+        </div>
+        <div id="bloco">
 
         </div>
     </main>
     <script>
 
         let clicks = 0
+
+        let cheat = null
+
+        function inputcheat() {
+            cheat = window.prompt('cheatcode:')
+
+            //cheatcodes:
+
+            if (cheat === 'masterclick') {
+                clicks = 1000
+                document.getElementById('mostraclick').textContent = clicks
+            } 
+
+            if (cheat === 'pressmybutton') {
+                clicks += 100
+                document.getElementById('mostraclick').textContent = clicks
+            }
+
+        }
 
         function buttoncheck() {
             if (apertado.style.display == 'inline-block') {
@@ -83,6 +169,57 @@
             normal.style.display = 'none'
             apertado.style.display = 'inline-block'
             clicks += 1
+            
+            if (clicks >= 5) {
+                head.style.display = 'block'
+            }
+            if (clicks === 8) {
+                clickdisplay.style.color = 'white'
+                clickdisplay.style.textShadow = '2px 2px black'
+
+            }
+            if (clicks === 10) {
+                click.style.fontWeight = 'bolder'
+            }
+
+            if (clicks === 20) {
+                clickdisplay.style.backgroundColor = 'lightgray'
+                clickdisplay.style.border = '1px solid black'
+            }
+
+            if (clicks === 35) {
+                clickdisplay.style.textShadow = 'none'
+                clickdisplay.style.color = 'black'
+            }
+
+            if (clicks >= 60) {
+                cheatbox.style.display = 'block'
+            } 
+
+            if (clicks === 150) {
+                botao.style.top = '40%'
+                botao.style.left = '80%'
+            }
+
+            if (clicks === 152) {
+                botao.style.top = '50%'
+                botao.style.left = '50%'
+            }
+
+            if (clicks === 154) {
+                botao.style.top = '80%'
+                botao.style.left = '20%'
+            }
+
+            if (clicks === 157) {
+                botao.style.top = '50%'
+                botao.style.left = '50%'
+            }
+
+            if (clicks >= 170) {
+                estante.style.display = 'block'
+            }
+
             document.getElementById('mostraclick').textContent = clicks
             setTimeout(buttoncheck, 100)
         }
