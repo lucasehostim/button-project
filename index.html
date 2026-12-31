@@ -117,9 +117,12 @@
                     botao.style.left = '50%'
                 }
             }
-
+            
             if (clicks >= 170) {
                 estante.style.display = 'block'
+                if (!mediaQuery.matches) {
+                    clickdisplay.style.left = '30%'
+                }
             }
 
             if (clicks === 200) {
