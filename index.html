@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The button</title>
     <audio id="click" src="sons/Click-Sound-Effect-0.3.mp3"></audio>
+    <audio id="wryy" src="sons/Dio-quiet-wryyy.mp3"></audio>
+    <audio id="confetti" src="sons/Lingua-de-Sogra.mp3"></audio>
+    <audio id="diavoloskip" src="sons/King-Crimison-time-skip.mp3"></audio>
     <link rel="stylesheet" href="estilos/style.css">
 </head>
 <body id="back">
@@ -25,7 +28,7 @@
         </div>
         <div id="estante">
             <img src="imagens/dio_plush_png-18-30-smallhitbox.png" alt="dio-plush" id="dioplush">
-            <img src="imagens/diavolo-plush-no-background-small.png" alt="diavolo-plush" id="diavoloplush">
+            <img src="imagens/diavolo-plush-no-background-small.png" alt="diavolo-plush" id="diavoloplush" onclick="diavoloTimeSkip()">
         </div>
         <div id="bloco">
 
@@ -37,9 +40,15 @@
 
         const som = new Audio('sons/Click-Sound-Effect-0.3.mp3')
 
-        let clicks = 190
+        let clicks = 0
 
         let cheat = null
+
+        function diavoloTimeSkip() {
+            diavoloskip.play()
+            diavoloplush.style.display = 'none'
+            
+        }
 
         function changebg() {
             if (back.style.backgroundColor != 'black') {
@@ -50,7 +59,7 @@
             }
         }
 
-        function tocarSom() {
+        function tocarSom() { //som do botao(ao clicar)
             som.currentTime = 0.1
             som.play()
         }
@@ -63,6 +72,8 @@
             if (cheat === 'masterclick') {
                 clicks = 1000
                 document.getElementById('mostraclick').textContent = clicks
+                confetti.currentTime = 0.2
+                confetti.play()
             } 
 
             if (cheat === 'pressmybutton') {
@@ -150,6 +161,17 @@
 
             if (clicks === 300) {
                 diavoloplush.style.display = 'inline-block'
+            }
+
+            if (clicks === 360) {
+                if (dioplush.style.display === 'inline-block') {
+                wryy.play()
+                }
+            }
+            
+            if (clicks === 1000) {
+                confetti.currentTime = 0.2
+                confetti.play()
             }
             document.getElementById('mostraclick').textContent = clicks
             setTimeout(buttoncheck, 100)
