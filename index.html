@@ -7,22 +7,25 @@
     <audio id="click" src="sons/Click-Sound-Effect-0.3.mp3"></audio>
     <link rel="stylesheet" href="estilos/style.css">
 </head>
-<body>
+<body id="back">
     <main>
         <header id="head">
             <h1 id="title">O botão, o site</h1>
             <menu>
+                <button id="changebg" onclick="changebg()">night/day mode</button>
                 <button id="cheatbox" onclick="inputcheat()">Cheatcode</button>
                 <button id="loginbox"><a href="https://youtu.be/dQw4w9WgXcQ?si=h9D43aAzoR1CSV6k" target="_blank">Login</a></button>
+                
             </menu>
         </header>
         <p id="clickdisplay">Clicks: <span id="mostraclick">0</span></p>
-        <div id="botao" onclick="botaoclick()">
-        <img src="imagens/button-300w.png" alt="button" id="normal">
-        <img src="imagens/button-pressed-300w.png" alt="button" id="apertado">
+        <div id="botao" onclick="botaoclick(), tocarSom()">
+        <img src="imagens/button-no-shadow-171-115px.png" alt="button" id="normal">
+        <img src="imagens/button-pressed-no-shadow-teste1.png" alt="button" id="apertado">
         </div>
         <div id="estante">
             <img src="imagens/dio_plush_png-18-30-smallhitbox.png" alt="dio-plush" id="dioplush">
+            <img src="imagens/diavolo-plush-no-background-small.png" alt="diavolo-plush" id="diavoloplush">
         </div>
         <div id="bloco">
 
@@ -32,9 +35,25 @@
 
         const mediaQuery = window.matchMedia('(min-width: 1000px)')
 
-        let clicks = 0
+        const som = new Audio('sons/Click-Sound-Effect-0.3.mp3')
+
+        let clicks = 190
 
         let cheat = null
+
+        function changebg() {
+            if (back.style.backgroundColor != 'black') {
+                back.style.backgroundColor = 'black'
+            }
+            else {
+                back.style.backgroundColor = 'white'
+            }
+        }
+
+        function tocarSom() {
+            som.currentTime = 0.1
+            som.play()
+        }
 
         function inputcheat() {
             cheat = window.prompt('cheatcode:')
@@ -61,7 +80,7 @@
         }
 
         function botaoclick() {
-            document.getElementById('click').play()
+            //document.getElementById('click').play()
             normal.style.display = 'none'
             apertado.style.display = 'inline-block'
             clicks += 1
@@ -82,7 +101,7 @@
                 loginbox.style.display = 'inline-block'
             }
 
-            if (clicks === 20) {
+            if (clicks >= 20) {
                 clickdisplay.style.backgroundColor = 'lightgray'
                 clickdisplay.style.border = '1px solid black'
             }
@@ -129,6 +148,9 @@
                 dioplush.style.display = 'inline-block'
             }
 
+            if (clicks === 300) {
+                diavoloplush.style.display = 'inline-block'
+            }
             document.getElementById('mostraclick').textContent = clicks
             setTimeout(buttoncheck, 100)
         }

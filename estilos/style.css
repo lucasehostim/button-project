@@ -15,6 +15,10 @@ body {
     height: 100vh;
 }
 
+body#back {
+    background-color: white;
+}
+
 header {
     background-color: rgba(165, 112, 42, 0.733);
     box-shadow: 1px 1px 7px rgba(0, 0, 0, 0.473);
@@ -51,10 +55,10 @@ header > menu > button {
     padding: 8px;
     border-radius: 8px;
     box-shadow: 1px 1px 7px rgba(0, 0, 0, 0.473);
+    cursor: pointer;
 }
 
 header > menu > #cheatbox {
-    cursor: pointer;
 
     display: none;
 }
@@ -105,9 +109,8 @@ div#botao > img#apertado {
 div#estante {
     width: 250px;
     height: 250px;
-    background-color: red;
 
-    background-image: url(../imagens/prateleira-250px.png);
+    background-image: url(../imagens/prateleira-b-250px.png);
 
     position: absolute;
     top: 30%;
@@ -118,10 +121,14 @@ div#estante {
     display: none;
 }
 
-div#estante > img {
+div#estante > img#dioplush {
     display: none;
     padding-left: 50px;
     padding-top: 15px;
+}
+
+div#estante > img#diavoloplush {
+    display: none;
 }
 
 div#bloco {
@@ -137,8 +144,7 @@ div#bloco {
     div#estante {
         width: 150px;
         height: 150px;
-        background-color: red;
-        background-image: url(../imagens/prateleira-150px.png);
+        background-image: url(../imagens/prateleira-b-150px.png);
 
         position: absolute;
         top: 27%;
@@ -146,9 +152,17 @@ div#bloco {
 
         transform: translate(-50%, -50%);
 }
-    div#estante > img {
+    div#estante > img#dioplush {
+        display: none;
+        padding-left: 18px;
         padding-top: 45px;
+        
     }
+
+    div#estante > img#diavoloplush {
+        padding-top: 55px;
+    }
+
     p#clickdisplay {
         font-size: 1.5em;
         display: inline-block;
